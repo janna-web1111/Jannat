@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jannat</title>
+    <style>
+      :root {
+        --ink: #26312b;
+        --muted: #5c695f;
+        --paper: #fff9ed;
+        --cream: #fffdf6;
+        --leaf: #cfeec1;
+        --leaf-dark: #3f7a57;
+        --orange: #f48b3c;
+        --yellow: #ffd65a;
+        --blue: #5b8fdc;
+        --red: #dc6a58;
+        --line: rgba(38, 49, 43, 0.16);
+        --shadow: 0 18px 50px rgba(63, 122, 87, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, #fff7df 0%, #e9f8df 42%, #f7fbff 100%);
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .page {
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 18px clamp(18px, 4vw, 56px);
+        background: rgba(255, 253, 246, 0.82);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(16px);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--orange);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.1);
+      }
+
+      .lang {
+        display: flex;
+        gap: 8px;
+      }
+
+      .lang button,
+      .icon-button {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        border-radius: 8px;
+        min-width: 42px;
+        height: 36px;
+        cursor: pointer;
+      }
+
+      .lang button.active {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .hero {
+        min-height: calc(100vh - 72px);
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+        align-items: center;
+        gap: clamp(26px, 5vw, 72px);
+        padding: clamp(28px, 5vw, 70px) clamp(18px, 5vw, 72px) 34px;
+        position: relative;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 13% 18%, var(--yellow) 0 5px, transparent 6px),
+          radial-gradient(circle at 27% 76%, var(--blue) 0 4px, transparent 5px),
+          radial-gradient(circle at 88% 22%, var(--yellow) 0 6px, transparent 7px),
+          radial-gradient(circle at 75% 82%, var(--red) 0 4px, transparent 5px);
+        pointer-events: none;
+      }
+
+      .hero-copy {
+        position: relative;
+        max-width: 710px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--leaf-dark);
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--leaf-dark);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3rem, 8vw, 6.8rem);
+        line-height: 0.92;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        max-width: 620px;
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 2vw, 1.28rem);
+        line-height: 1.55;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .primary,
+      .secondary {
+        border: 0;
+        border-radius: 8px;
+        min-height: 48px;
+        padding: 0 18px;
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      .primary {
+        color: #fff;
+        background: var(--leaf-dark);
+      }
+
+      .secondary {
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+
+      .stage-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 28px;
+        max-width: 620px;
+      }
+
+      .stage {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.68);
+      }
+
+      .stage strong {
+        display: block;
+        font-size: 0.95rem;
+      }
+
+      .stage span {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .hero-art {
+        position: relative;
+        min-height: 540px;
+        display: grid;
+        place-items: center;
+      }
+
+      .art-ground {
+        position: absolute;
+        width: min(86%, 500px);
+        height: 74%;
+        border-radius: 8px;
+        background: var(--leaf);
+        border: 1px solid rgba(63, 122, 87, 0.18);
+        box-shadow: var(--shadow);
+      }
+
+      .art-svg {
+        position: relative;
+        width: min(100%, 560px);
+        height: auto;
+        filter: drop-shadow(0 22px 28px rgba(38, 49, 43, 0.12));
+      }
+
+      .hero-image {
+        position: relative;
+        width: min(100%, 620px);
+        border-radius: 8px;
+        border: 1px solid rgba(38, 49, 43, 0.12);
+        box-shadow: var(--shadow);
+        display: block;
+      }
+
+      .panel-band {
+        background: var(--cream);
+        border-top: 1px solid var(--line);
+        padding: 34px clamp(18px, 5vw, 72px) 56px;
+      }
+
+      .dashboard {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr 0.9fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .asset-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .asset-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        overflow: hidden;
+      }
+
+      .asset-card img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        display: block;
+      }
+
+      .asset-card strong {
+        display: block;
+        padding: 12px 14px;
+        font-size: 0.92rem;
+      }
+
+      .alphabet-preview {
+        margin-top: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        padding: 18px;
+      }
+
+      .letter-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .letter-card {
+        min-height: 176px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #fffdf8;
+        padding: 14px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 8px;
+      }
+
+      .letter-card b {
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      .animal-picture {
+        display: grid;
+        place-items: center;
+        min-height: 76px;
+        border-radius: 8px;
+        background: #e9f8df;
+        font-size: 2.8rem;
+      }
+
+      .letter-card span {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .section-title {
+        margin: 0 0 16px;
+        font-size: 1.1rem;
+      }
+
+      .module,
+      .trainer,
+      .quiz {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        padding: 18px;
+      }
+
+      .path {
+        display: grid;
+        gap: 12px;
+      }
+
+      .path-step {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 12px;
+        align-items: center;
+        background: #fffdf8;
+      }
+
+      .badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        background: var(--yellow);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+      }
+
+      .path-step p,
+      .quiz p,
+      .trainer p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .flashcard {
+        min-height: 220px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        border: 2px solid rgba(91, 143, 220, 0.28);
+        border-radius: 8px;
+        background: #f6fbff;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .flashcard strong {
+        display: block;
+        font-size: clamp(1.8rem, 5vw, 3rem);
+      }
+
+      .flashcard span {
+        display: block;
+        margin-top: 10px;
+        color: var(--muted);
+      }
+
+      .quiz-options {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .quiz-options button {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        min-height: 44px;
+        text-align: left;
+        padding: 0 12px;
+        cursor: pointer;
+      }
+
+      .quiz-options button.correct {
+        border-color: var(--leaf-dark);
+        background: #e8f7df;
+      }
+
+      .quiz-options button.wrong {
+        border-color: var(--red);
+        background: #fff0ed;
+      }
+
+      .progress {
+        margin-top: 16px;
+        height: 12px;
+        background: #edf1eb;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        width: 34%;
+        background: var(--leaf-dark);
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .dashboard,
+        .asset-strip,
+        .letter-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: auto;
+        }
+
+        .hero-art {
+          min-height: 390px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .topbar {
+          align-items: flex-start;
+        }
+
+        .stage-row {
+          grid-template-columns: 1fr;
+        }
+
+        .actions {
+          display: grid;
+        }
+
+        .primary,
+        .secondary {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="topbar" aria-label="Главная навигация">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">J</div>
+          <span>Jannat</span>
+        </div>
+        <div class="lang" aria-label="Язык интерфейса">
+          <button class="active" type="button">RU</button>
+          <button type="button">EN</button>
+          <button type="button">DE</button>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Чеченский язык</div>
+          <h1>Jannat</h1>
+          <p class="lead">
+            Короткий первый путь для ребенка и семьи: начальный уровень,
+            карточки, простой квиз и локальный прогресс без регистрации.
+          </p>
+
+          <div class="actions">
+            <button class="primary" id="startButton" type="button">Я начинаю с нуля</button>
+            <button class="secondary" id="testButton" type="button">Проверить мои знания</button>
+          </div>
+
+          <div class="stage-row" aria-label="Уровни обучения">
+            <div class="stage">
+              <strong>Начальный</strong>
+              <span>Первые слова и простые фразы</span>
+            </div>
+            <div class="stage">
+              <strong>Средний</strong>
+              <span>После проверки MVP</span>
+            </div>
+            <div class="stage">
+              <strong>Продвинутый</strong>
+              <span>Будущий этап</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Иллюстрация учебной книги и персонажа">
+          <div class="art-ground"></div>
+          <img class="hero-image" src="assets/brand/чеченская-книга.png" alt="Учебная книга чеченского языка и персонаж Jannat">
+        </div>
+      </section>
+
+      <section class="panel-band" aria-label="Первый учебный экран">
+        <div class="dashboard">
+          <section class="module">
+            <h2 class="section-title">Путь</h2>
+            <div class="path">
+              <div class="path-step">
+                <div class="badge">1</div>
+                <div>
+                  <strong>Приветствие</strong>
+                  <p>Первые слова для старта</p>
+                </div>
+              </div>
+              <div class="path-step">
+                <div class="badge">2</div>
+                <div>
+                  <strong>Семья</strong>
+                  <p>Близкие слова и повторение</p>
+                </div>
+              </div>
+              <div class="path-step">
+                <div class="badge">3</div>
+                <div>
+                  <strong>Дом</strong>
+                  <p>Следующая тема</p>
+                </div>
+              </div>
+            </div>
+            <div class="progress" aria-label="Локальный прогресс">
+              <span id="progressBar"></span>
+            </div>
+          </section>
+
+          <section class="trainer">
+            <h2 class="section-title">Тренажер</h2>
+            <button class="flashcard" id="flashcard" type="button" aria-live="polite">
+              <span>
+                <strong>Привет</strong>
+                <span>Русский перевод</span>
+              </span>
+            </button>
+          </section>
+
+          <section class="quiz">
+            <h2 class="section-title">Квиз</h2>
+            <strong>Что означает "Привет"?</strong>
+            <p>Начальный уровень</p>
+            <div class="quiz-options">
+              <button type="button" data-answer="wrong">Дом</button>
+              <button type="button" data-answer="correct">Салам</button>
+              <button type="button" data-answer="wrong">Книга</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="asset-strip" aria-label="Визуальные материалы проекта">
+          <article class="asset-card">
+            <img src="assets/brand/девочка.png" alt="Девочка с карточками букв">
+            <strong>Буквы</strong>
+          </article>
+          <article class="asset-card">
+            <img src="assets/brand/девочка-с-наклейками.png" alt="Персонаж для учебного раздела">
+            <strong>Персонаж</strong>
+          </article>
+          <article class="asset-card">
+            <img src="assets/brand/книга.png" alt="Книга с буквами и совой">
+            <strong>Алфавит</strong>
+          </article>
+        </div>
+
+        <section class="alphabet-preview" aria-label="Алфавит с картинками">
+          <h2 class="section-title">Алфавит с картинками</h2>
+          <div class="letter-grid">
+            <article class="letter-card">
+              <b>К</b>
+              <div class="animal-picture" aria-hidden="true">🐱</div>
+              <strong>Котята</strong>
+              <span>Слово-пример после проверки</span>
+            </article>
+            <article class="letter-card">
+              <b>Ц</b>
+              <div class="animal-picture" aria-hidden="true">🐥</div>
+              <strong>Цыплята</strong>
+              <span>Мультиязычная подпись</span>
+            </article>
+            <article class="letter-card">
+              <b>Я</b>
+              <div class="animal-picture" aria-hidden="true">🐑</div>
+              <strong>Ягнята</strong>
+              <span>Иллюстрация к звуку</span>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const progressKey = "jannat.progress.v1";
+      const startButton = document.querySelector("#startButton");
+      const testButton = document.querySelector("#testButton");
+      const flashcard = document.querySelector("#flashcard");
+      const progressBar = document.querySelector("#progressBar");
+      const quizButtons = document.querySelectorAll("[data-answer]");
+
+      const state = JSON.parse(localStorage.getItem(progressKey) || '{"progress":34,"flipped":false}');
+
+      function save() {
+        localStorage.setItem(progressKey, JSON.stringify(state));
+        progressBar.style.width = `${state.progress}%`;
+      }
+
+      function setCard() {
+        flashcard.innerHTML = state.flipped
+          ? "<span><strong>Салам</strong><span>Чеченское слово</span></span>"
+          : "<span><strong>Привет</strong><span>Русский перевод</span></span>";
+      }
+
+      startButton.addEventListener("click", () => {
+        state.progress = Math.max(state.progress, 42);
+        save();
+      });
+
+      testButton.addEventListener("click", () => {
+        state.progress = Math.max(state.progress, 50);
+        save();
+      });
+
+      flashcard.addEventListener("click", () => {
+        state.flipped = !state.flipped;
+        state.progress = Math.max(state.progress, 58);
+        setCard();
+        save();
+      });
+
+      quizButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          quizButtons.forEach((item) => item.classList.remove("correct", "wrong"));
+          button.classList.add(button.dataset.answer);
+          if (button.dataset.answer === "correct") {
+            state.progress = 72;
+            save();
+          }
+        });
+      });
+
+      setCard();
+      save();
+    </script>
+  </body>
+</html>
